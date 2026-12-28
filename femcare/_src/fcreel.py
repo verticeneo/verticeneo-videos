@@ -68,7 +68,7 @@ CLOSE_T=9.5
 def render(name,pal,scenes,kick,music=None,voice=None,seed=3,dur_override=None):
     """scenes: list of (dur_unscaled,fn). cierre fijo al final."""
     P=PAL[pal];BG=fc.bg(W,H,pal,seed)
-    CL=fc.closing(W,H).convert('RGBA')
+    CL=fc.closing(W,H,pal).convert('RGBA')
     sc=[];t=0
     for d,fn in scenes:
         dd=d*SL if not dur_override else d;sc.append((t,t+dd,fn));t+=dd

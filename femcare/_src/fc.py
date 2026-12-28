@@ -75,11 +75,11 @@ def check(im,cx,cy,r,P):
     d.line((cx-s,cy,cx-s*0.2,cy+s*0.8),fill=c,width=max(4,int(r*0.16)));d.line((cx-s*0.2,cy+s*0.8,cx+s,cy-s*0.7),fill=c,width=max(4,int(r*0.16)))
 def p_dark(P):return P['dark']
 HANDLE='@femcareintegral'
-def closing(W,H,compact=False):
-    """Cierre fijo: siempre cámara chocolate."""
-    P=PAL['choco'];im=bg(W,H,'choco',seed=7)
+def closing(W,H,pal='choco'):
+    """Cierre fijo en el color de la pieza."""
+    P=PAL[pal];im=bg(W,H,pal,seed=7)
     k=1.0 if H>=1800 else 0.84
-    lw=int(560*k);lg=logo('choco',lw);y0=int(H*(0.12 if H>=1800 else 0.07))
+    lw=int(560*k);lg=logo(pal,lw);y0=int(H*(0.12 if H>=1800 else 0.07))
     im.alpha_composite(lg,((W-lw)//2,y0));y=y0+lg.size[1]+int(56*k)
     T(im,(W//2,y),'Cuidamos de ti,',LO(int(52*k),True),P['ink'],'ma')
     T(im,(W//2,y+int(66*k)),'por dentro y por fuera',LO(int(52*k),True),P['acc'],'ma');y+=int(160*k)
