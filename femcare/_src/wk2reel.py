@@ -8,7 +8,7 @@ R={
   (4.0,statement(['Tu doctora','valora si es','para ti'],{'ti'},'Los resultados varían en cada persona'))]),
 'silla':('choco','lofi',[(4.0,hook('SUELO PÉLVICO',['Silla','electromagnética:','¿qué hace?'],{'electromagnética'},'Para mujeres y hombres')),
   (6.5,points('Cómo funciona',['Estimula el suelo pélvico con campos magnéticos','Sesión sentado y vestido','Sin dolor y sin esfuerzo'])),
-  (7.0,split('Sus beneficios',('EN MUJERES','Ayuda con la incontinencia urinaria y la pérdida de fuerza tras el parto'),('EN HOMBRES','Ayuda con la incontinencia urinaria, por ejemplo tras cirugía de próstata'))),
+  (8.0,split('Sus beneficios',('EN MUJERES','Ayuda con la incontinencia urinaria y la pérdida de fuerza tras el parto'),('EN HOMBRES','Ayuda con la incontinencia urinaria, por ejemplo tras cirugía de próstata. Ayuda en disfunciones sexuales de origen muscular o vascular leve'))),
   (4.0,statement(['Las sesiones','dependen de','cada caso'],{'caso'},'Tu doctora te valora primero'))]),
 'p1':('malva','lofi',[(4.0,hook('EMBARAZO · PARTE 1',['Ultrasonido del','primer trimestre:','¿qué se ve?'],{'primer','trimestre'},None)),
   (6.0,points('Lo que se puede ver',['Saco gestacional','Saco vitelino','Embrión y su latido'])),

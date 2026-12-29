@@ -58,11 +58,16 @@ def statement(lines,hl,sub=None,y=560,size=86):
 def split(title,left,right,ts=None):
     def f(L,a,P):
         words(L,a,[title],LO(70,False,700),380,P['ink'],t0=0.1)
+        big=any(len(wrap(t,PO(44),780))>3 for _,t in (left,right))
+        y=560
         for k,(ttl,txt) in enumerate([left,right]):
-            kk=pop(a,(ts[k] if ts else 0.9+k*1.8));y=560+k*400;tmp=Image.new('RGBA',(W,H),(0,0,0,0))
-            rrect(tmp,(100,y,980,y+340),40,P['card']);T(tmp,(150,y+44),ttl,PO(36,'Bold'),P['acc'] if k==0 else P['gold'],'la',sp=3)
-            for j,l in enumerate(wrap(txt,PO(44),780)):T(tmp,(150,y+120+j*62),l,PO(44),P['ink'],'la')
-            fade(tmp,kk);L.alpha_composite(tmp)
+            kk=pop(a,(ts[k] if ts else 0.9+k*1.8));tmp=Image.new('RGBA',(W,H),(0,0,0,0))
+            fs,lh=(40,54) if big else (44,62)
+            ls=wrap(txt,PO(fs),780);hh=120+len(ls)*lh+36 if big else 340
+            if big and k==0:y=500
+            rrect(tmp,(100,y,980,y+hh),40,P['card']);T(tmp,(150,y+44),ttl,PO(36,'Bold'),P['acc'] if k==0 else P['gold'],'la',sp=3)
+            for j,l in enumerate(ls):T(tmp,(150,y+120+j*lh),l,PO(fs),P['ink'],'la')
+            fade(tmp,kk);L.alpha_composite(tmp);y+=hh+(50 if big else 60)
     return f
 CLOSE_T=9.5
 def render(name,pal,scenes,kick,music=None,voice=None,seed=3,dur_override=None):
